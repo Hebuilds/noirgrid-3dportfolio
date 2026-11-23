@@ -1,0 +1,128 @@
+/* The cinematic layer: a dark ground for the middle act, letterbox bars,
+   a film slate with timecode, grain, and the shutters that open the film. */
+
+/* ---------- lights down ---------- */
+.night {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  /* an iris: the dark opens out from the head and closes back onto it */
+  clip-path: circle(calc(var(--night) * 82vmax) at 50% 44%);
+  background: radial-gradient(ellipse 80% 70% at 50% 46%, #17201c 0%, #0b100e 52%, #050807 100%);
+  pointer-events: none;
+}
+
+/* ---------- letterbox ---------- */
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: var(--bar-h);
+  background: var(--black);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.bar--t {
+  top: 0;
+  transform: translateY(calc((var(--bars) - 1) * 101%));
+}
+
+.bar--b {
+  bottom: 0;
+  transform: translateY(calc((1 - var(--bars)) * 101%));
+}
+
+/* ---------- slate: scene, progress, timecode ---------- */
+.slate {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 0;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  font-size: 10px;
+  font-weight: 500;
+  color: #e6e8e1;
+  opacity: calc(var(--bars) * var(--bars));
+}
+
+.slate__scene {
+  display: flex;
+  gap: 10px;
+}
+
+.slate__scene b {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.slate__rule {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: rgba(230, 232, 225, 0.22);
+}
+
+/* the playhead */
+.slate__rule i {
+  position: absolute;
+  top: -4px;
+  left: calc(var(--play) * 100%);
+  width: 1px;
+  height: 9px;
+  background: var(--accent);
+}
+
+.slate__tc {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- grain ---------- */
+.grain {
+  position: fixed;
+  inset: -40px;
+  z-index: 7;
+  pointer-events: none;
+  background-size: 160px 160px;
+  opacity: calc(0.5 + var(--night) * 0.35);
+  animation: grain 0.72s steps(1) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  16% { transform: translate(-19px, 11px); }
+  33% { transform: translate(13px, -23px); }
+  50% { transform: translate(-7px, 29px); }
+  66% { transform: translate(27px, 5px); }
+  83% { transform: translate(-31px, -13px); }
+}
+
+/* ---------- opening shutters ---------- */
+.shutter {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  height: 50.5vh;
+  background: var(--black);
+  pointer-events: none;
+}
+
+.shutter--t {
+  top: 0;
+}
+
+.shutter--b {
+  bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+}

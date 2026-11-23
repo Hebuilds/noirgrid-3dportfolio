@@ -1,0 +1,45 @@
+:root {
+  /* colour: set again at start-up from src/palette.ts, these are the defaults */
+  --ground: #e6e8e1; /* limestone: off-white, slightly cool */
+  --ink: #0e1411;
+  --deep: #2e6f58; /* patina green: the main colour */
+  --accent: #e03a2f; /* small marks only */
+  --black: #040605; /* letterbox bars */
+
+  /* the film's light: 0 on the light ground, 1 in the dark middle act.
+     Both are driven by the scroll timeline (src/scroll/director.ts). */
+  --night: 0;
+  --bars: 0;
+  --play: 0;
+
+  /* text follows the light. It flips as the iris reaches the corners of the
+     screen (about two thirds open), not gradually through grey. */
+  --dark: clamp(0, (var(--night) - 0.6) * 8, 1);
+  --fg: color-mix(in srgb, var(--ground) calc(var(--dark) * 100%), var(--ink));
+  --fg-60: color-mix(in srgb, var(--fg) 64%, transparent);
+  --fg-16: color-mix(in srgb, var(--fg) 16%, transparent);
+
+  --ink-60: color-mix(in srgb, var(--ink) 64%, transparent);
+  --ink-16: color-mix(in srgb, var(--ink) 16%, transparent);
+  --ink-06: color-mix(in srgb, var(--ink) 6%, transparent);
+
+  /* type */
+  --f-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --f-serif: 'Instrument Serif', Georgia, serif;
+  --f-mono: 'Martian Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* layout */
+  --pad: clamp(16px, 2.2vw, 36px);
+  --bar-h: clamp(58px, 9.5vh, 92px);
+  --screens: 7.4;
+
+  /* set from the 3D scene each time it lays out (see fitWordmark) */
+  --head-cx: 50vw;
+  --head-half: 14vw;
+  --head-top: 12vh;
+  --eye-y: 46vh;
+  --tuck: -2vw;
+  --wm-size: 15vw;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

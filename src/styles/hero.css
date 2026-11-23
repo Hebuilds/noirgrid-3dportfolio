@@ -1,0 +1,416 @@
+/* ---------- ground: flat limestone ---------- */
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--ground); /* the hairline grid is drawn in the 3D layer, where the water can bend it */
+}
+
+/* ---------- wordmark, either side of the head ---------- */
+.wordmark {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variation-settings: 'opsz' 96; /* one optical size at every scale, so the 3D drawing of it matches */
+  font-size: var(--wm-size);
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.wm {
+  position: absolute;
+  top: var(--eye-y);
+  display: block;
+  margin-top: -0.4em; /* half the line: centres the word on the eye line */
+  opacity: 0;
+  /* No CSS translate here: the scroll timeline owns these elements' transform,
+     and GSAP folds any CSS translate into it. */
+  transition: opacity 1.2s var(--ease-out) 0.2s;
+}
+
+.wm-l {
+  right: calc(100vw - var(--head-cx) + var(--head-half) - var(--tuck));
+  color: var(--ink);
+}
+
+.wm-r {
+  left: calc(var(--head-cx) + var(--head-half) - var(--tuck));
+  /* GRID: outlined letters. The fill hides the font's overlapping contours. */
+  color: var(--ground);
+  -webkit-text-stroke: 0.02em var(--ink);
+  paint-order: stroke fill;
+}
+
+/* a faint grid inside the outlined letters */
+.wm-r::after {
+  content: 'Grid';
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  background:
+    linear-gradient(var(--ink) 1px, transparent 1px) 0 0 / 100% 0.05em,
+    linear-gradient(90deg, var(--ink) 1px, transparent 1px) 0 0 / 0.05em 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.16;
+}
+
+.is-ready .wm {
+  opacity: 1;
+}
+
+/* When the 3D layer paints the wordmark (so the water can bend it), the page's
+   copy stays for layout and screen readers but is not shown. */
+.gl-wordmark .wordmark {
+  opacity: 0;
+}
+
+/* ---------- the 3D layer ---------- */
+#gl {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.is-ready #gl {
+  opacity: 1;
+}
+
+/* ---------- page furniture ---------- */
+.ui {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  color: var(--fg);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ui a,
+.ui button {
+  pointer-events: auto;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--pad);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand__mark {
+  width: 30px;
+  height: 30px;
+  color: var(--fg);
+}
+
+.brand__cell {
+  fill: var(--accent);
+}
+
+.brand__sub {
+  font-size: 9.5px;
+  color: var(--fg-60);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  font-weight: 500;
+}
+
+.nav a {
+  position: relative;
+  padding: 6px 0;
+}
+
+.nav a:not(.nav__cta)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.nav a:not(.nav__cta):hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav__cta,
+.btn {
+  padding: 13px 18px !important;
+  background: var(--deep);
+  color: var(--ground);
+  font-weight: 600;
+  /* a clipped corner: the panel motif, not a rounded button */
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.nav__cta:hover,
+.btn:hover {
+  background: var(--fg);
+  color: color-mix(in srgb, var(--ink) calc(var(--dark) * 100%), var(--ground));
+}
+
+.hero-copy {
+  position: absolute;
+  inset: 0;
+}
+
+.role {
+  position: absolute;
+  top: calc(var(--eye-y) + var(--wm-size) * 0.4 + 18px);
+  max-width: 34ch;
+  opacity: 0;
+  transition: opacity 1s ease 0.9s;
+}
+
+.is-ready .role {
+  opacity: 1;
+}
+
+.role--l {
+  left: var(--pad);
+  color: var(--ink-60);
+  font-weight: 500;
+}
+
+.role--l i {
+  font-style: normal;
+  color: var(--accent);
+  margin: 0 0.4em;
+}
+
+.role--r {
+  right: var(--pad);
+  text-align: right;
+  font-family: var(--f-serif);
+  font-size: clamp(17px, 1.55vw, 24px);
+  line-height: 1.18;
+  letter-spacing: 0;
+  text-transform: none;
+  max-width: 21ch;
+}
+
+.role--r em {
+  color: var(--deep);
+}
+
+.status {
+  position: absolute;
+  left: var(--pad);
+  bottom: var(--pad);
+  display: grid;
+  gap: 5px;
+  padding: 12px 14px;
+  font-size: 10px;
+  font-weight: 500;
+  border: 1px solid var(--ink-16);
+  background: color-mix(in srgb, var(--ground) 72%, transparent);
+  backdrop-filter: blur(8px);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+.status__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status__row--dim {
+  color: var(--ink-60);
+}
+
+.status__dot {
+  width: 7px;
+  height: 7px;
+  background: var(--deep);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--deep) 70%, transparent);
+  animation: pulse 2.2s ease-out infinite;
+}
+
+@keyframes pulse {
+  to {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+
+.hint {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-60);
+}
+
+.hint__line {
+  position: relative;
+  width: 44px;
+  height: 1px;
+  background: var(--ink-16);
+  overflow: hidden;
+}
+
+.hint__line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  animation: sweep 2.4s var(--ease-out) infinite;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ---------- annotations ---------- */
+.labels {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  /* inverts against whatever is behind: dark on the ground, light on the wordmark and panels */
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+.leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.leaders path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.leaders circle {
+  fill: #fff;
+  opacity: 0;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  opacity: 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  will-change: transform, opacity;
+}
+
+.label > span {
+  translate: var(--shift, 0) 0;
+}
+
+.label--l {
+  margin-left: -10px;
+  text-align: right;
+  translate: -100% -50%;
+}
+
+.label--r {
+  margin-left: 10px;
+  translate: 0 -50%;
+}
+
+.label__id {
+  font-size: 9px;
+  opacity: 0.6;
+}
+
+.label__title {
+  font-weight: 700;
+}
+
+.label__sub {
+  opacity: 0.7;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- narrow screens: wordmark on one line above the head ---------- */
+.is-narrow .wordmark {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: calc(var(--head-top) - var(--wm-size) * 0.62);
+}
+
+.is-narrow .wm {
+  position: static;
+  margin-top: 0;
+}
+
+.is-narrow .role,
+.is-narrow .labels,
+.is-narrow .brand__sub {
+  display: none;
+}
+
+.is-narrow .nav a:not(.nav__cta) {
+  display: none;
+}
+
+.is-narrow .hint {
+  right: auto;
+  left: var(--pad);
+  bottom: calc(var(--pad) + 62px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status__dot,
+  .hint__line::after {
+    animation: none;
+  }
+}
