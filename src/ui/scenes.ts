@@ -45,6 +45,7 @@ export function renderScenes(root: HTMLElement): void {
         <p class="eyebrow rise"><i></i>About</p>
         <h2 class="about__lead rise">${esc(ABOUT.lead)}</h2>
         <dl class="spec rise">${specs}</dl>
+        <p class="colophon rise">Website by <a href="https://noirgrid.dev">Noirgrid</a> <span aria-hidden="true">·</span> <a href="/credits/">Credits</a></p>
       </div>
     </section>
 

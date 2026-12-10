@@ -248,6 +248,26 @@
   color: var(--fg-60);
 }
 
+.colophon {
+  margin-top: clamp(14px, 2.2vh, 24px);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-60);
+}
+
+.colophon a {
+  color: var(--fg);
+  border-bottom: 1px solid color-mix(in srgb, var(--fg) 38%, transparent);
+  padding-bottom: 2px;
+  transition: border-color 0.3s ease;
+}
+
+.colophon a:hover {
+  border-bottom-color: var(--fg);
+}
+
 /* ---------- 05 contact ---------- */
 .contact {
   position: absolute;

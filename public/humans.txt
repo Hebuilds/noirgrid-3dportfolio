@@ -1,0 +1,18 @@
+/* SITE */
+  Name: NOIRGRID — independent web studio in Kigali
+  Standards: HTML5, CSS3, TypeScript, WebGL2, JSON-LD
+  Components: Three.js, GSAP, Lenis, Vite
+  Language: English
+
+/* MADE BY */
+  Studio: Noirgrid
+  Noirgrid designs and builds websites in Kigali, Rwanda.
+  Site: https://noirgrid.dev
+  Instagram: https://www.instagram.com/noirgrid.rw/
+  TikTok: https://www.tiktok.com/@noirgrid
+  Location: Kigali, Rwanda
+  Work: design, development, 3D, animation
+
+                    ▦ ▦ ▦
+                    ▦   ▦
+                    ▦ ▦ ▦
