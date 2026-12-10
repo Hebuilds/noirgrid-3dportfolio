@@ -1,0 +1,4 @@
+# Only the source the build needs is uploaded.
+# The asset pipeline runs on Yves's machine; what it makes is committed in public/head.
+tools
+Young Man Portrait Cutout (1).png
